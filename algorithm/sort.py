@@ -26,8 +26,16 @@ def merge_sort(array):
         middleIndex = math.ceil((len(array)-1)/2)
         left = merge_sort(array[:middleIndex])
         right = merge_sort(array[middleIndex:])
-        if left < right:
-            return left + right
-        else:
-            return right + left
 
+        i = j = 0
+        _inner_result = []
+        while i < len(left) and j < len(right):
+            if left[i] < right[j]:
+                _inner_result.append(left[i])
+                i += 1
+            else:
+                _inner_result.append(right[j])
+                j += 1
+
+        _inner_result.extend(left[i:] if i < len(left) else right[j:])
+        return _inner_result
