@@ -8,8 +8,8 @@ def exchange(empty_bottles, drinked_num):
     
     current_exchange_num = int(empty_bottles/3)
     drinked_num += current_exchange_num
-    new_empty_num = current_exchange_num + empty_bottles % 3
-    return exchange(new_empty_num, drinked_num)
+    current_empty_num = current_exchange_num + empty_bottles % 3
+    return exchange(current_empty_num, drinked_num)
 
 for line in sys.stdin:
     try:
